@@ -1,0 +1,204 @@
+/* 2. 版式骨架：容器、页头、功能面板、编辑表格 */
+
+.wrap {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 26px 22px 60px;
+}
+
+/* ===== 顶部品牌 ===== */
+header {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	margin-bottom: 22px;
+}
+
+.sigil {
+	width: 56px;
+	height: 56px;
+	flex: none;
+	color: var(--gold);
+	filter: drop-shadow(0 0 10px rgba(201, 160, 90, .35));
+}
+
+.brand h1 {
+	font-family: "Cinzel", "Noto Serif SC", serif;
+	font-size: 27px;
+	letter-spacing: .06em;
+}
+
+.brand h1 span {
+	color: var(--gold);
+}
+
+.brand p {
+	font-size: 13px;
+	color: var(--txt-dim);
+	letter-spacing: .04em;
+	margin-top: 2px;
+}
+
+.brand p b {
+	color: var(--teal);
+	font-weight: 500;
+}
+
+/* ===== 功能区块 ===== */
+.panel {
+	background: linear-gradient(180deg, var(--bg2), var(--bg1));
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 18px 20px;
+	margin-bottom: 18px;
+}
+
+.panel>h2 {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--teal);
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding-bottom: 11px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--line);
+	letter-spacing: .03em;
+}
+
+.panel>h2 .seal {
+	width: 22px;
+	height: 22px;
+	flex: none;
+	color: var(--gold);
+}
+
+.panel>h2 small {
+	margin-left: auto;
+	font-weight: 400;
+	font-size: 11px;
+	color: var(--txt-faint);
+}
+
+/* ===== 编辑表格 ===== */
+.editing {
+	display: none;
+}
+
+.editing.show {
+	display: block;
+}
+
+.edit-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: linear-gradient(180deg, var(--bg2), var(--bg1));
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow: hidden;
+	box-shadow: var(--shadow);
+}
+
+.edit-table th {
+	background: var(--bg3);
+	color: var(--gold);
+	font-size: 12px;
+	font-weight: 600;
+	text-align: left;
+	padding: 10px 14px;
+	border-bottom: 1px solid var(--line);
+	letter-spacing: .05em;
+	white-space: nowrap;
+}
+
+.edit-table th.col-val {
+	text-align: right;
+}
+
+.edit-table td {
+	padding: 8px 14px;
+	border-bottom: 1px solid rgba(38, 52, 74, .55);
+	font-size: 13.5px;
+	color: var(--txt);
+	vertical-align: middle;
+}
+
+.edit-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.edit-table tr.grp td {
+	background: rgba(67, 198, 166, .08);
+	color: var(--teal);
+	font-weight: 600;
+	font-size: 13px;
+	letter-spacing: .04em;
+	border-bottom: 1px solid var(--line);
+}
+
+.edit-table .c-name {
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.edit-table .c-hint {
+	color: var(--txt-faint);
+	font-size: 12px;
+}
+
+.edit-table .c-val {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.edit-table input[type=number] {
+	width: 128px;
+	padding: 6px 9px;
+	background: var(--bg0);
+	color: var(--txt);
+	border: 1px solid var(--line-strong);
+	border-radius: 6px;
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	font-family: inherit;
+	text-align: right;
+}
+
+.edit-table input[type=number]:focus {
+	outline: none;
+	border-color: var(--teal);
+	box-shadow: 0 0 0 3px rgba(67, 198, 166, .15);
+}
+
+.edit-table input[type=number]::-webkit-outer-spin-button,
+.edit-table input[type=number]::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.edit-table input[type=number] {
+	-moz-appearance: textfield;
+}
+
+.edit-table input:disabled {
+	opacity: .45;
+	cursor: not-allowed;
+}
+
+.tag-hex {
+	font-family: "Consolas", "Courier New", monospace;
+	font-size: 12.5px;
+	color: var(--teal);
+	background: var(--bg0);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	padding: 3px 9px;
+	letter-spacing: .08em;
+	cursor: pointer;
+	user-select: all;
+}
+
+.tag-hex:hover {
+	border-color: var(--teal);
+}

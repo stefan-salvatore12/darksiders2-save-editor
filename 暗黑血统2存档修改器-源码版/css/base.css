@@ -1,0 +1,51 @@
+/* 1. 变量与重置：色板、圆角、阴影、全局盒模型、页面底色 */
+
+:root {
+	--bg0: #0b0f15;
+	--bg1: #0f1620;
+	--bg2: #131b28;
+	--bg3: #182233;
+	--line: rgba(67, 198, 166, .14);
+	--line-strong: rgba(67, 198, 166, .32);
+	--txt: #e6edf5;
+	--txt-dim: #9fb0c4;
+	--txt-faint: #64748b;
+	--teal: #43c6a6;
+	--gold: #c9a05a;
+	--warn: #e0b45c;
+	--ok: #67dba3;
+	--err: #e07a6a;
+	--radius: 12px;
+	--shadow: 0 10px 34px rgba(0, 0, 0, .45);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body {
+	background: var(--bg0);
+	color: var(--txt);
+	font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+	background-image:
+		radial-gradient(1100px 500px at 78% -8%, rgba(67, 198, 166, .07), transparent 60%),
+		radial-gradient(900px 460px at 8% -4%, rgba(201, 160, 90, .06), transparent 60%);
+	background-attachment: fixed;
+	min-width: 760px;
+}
+
+/* 图标从内联 svg 改为外链文件后的排布修正：
+   .sigil / .seal 都在 flex 容器里，需显式块级才与原尺寸一致；
+   .dz-ico 留在 inline，靠 .dropzone 的 text-align:center 居中，
+   这样行盒高度和原来的内联 svg 完全相同（块级会少 5px 行距）。
+   线条颜色已烘焙进 svg 文件（#c9a05a），不再依赖 currentColor。 */
+img.sigil,
+img.seal {
+	display: block;
+}

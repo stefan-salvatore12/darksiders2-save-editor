@@ -1,0 +1,7 @@
+/* 4. 窄屏适配 */
+
+@media (max-width: 820px) {
+	.edit-table input[type=number] {
+		width: 96px;
+	}
+}

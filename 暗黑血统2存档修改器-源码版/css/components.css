@@ -1,0 +1,325 @@
+/* 3. 组件：上传区、文件信息、存档转换、按钮、状态条、说明弹窗 */
+
+/* ===== 加载区 ===== */
+.dropzone {
+	border: 1.5px dashed var(--line-strong);
+	border-radius: var(--radius);
+	padding: 28px 20px;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color .2s, background .2s;
+	background: rgba(22, 30, 43, .35);
+}
+
+.dropzone:hover,
+.dropzone.over {
+	border-color: var(--teal);
+	background: rgba(67, 198, 166, .05);
+}
+
+.dropzone .dz-ico {
+	width: 38px;
+	height: 38px;
+	color: var(--gold);
+	margin: 0 auto 8px;
+}
+
+.dropzone p {
+	font-size: 14px;
+	color: var(--txt-dim);
+}
+
+.dropzone p b {
+	color: var(--teal);
+	font-weight: 500;
+}
+
+.dropzone .dz-hint {
+	font-size: 12px;
+	color: var(--txt-faint);
+	margin-top: 4px;
+}
+
+.fileinfo {
+	display: none;
+	margin-top: 12px;
+	padding: 10px 14px;
+	background: var(--bg3);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	font-size: 13px;
+	color: var(--txt-dim);
+	gap: 22px;
+	flex-wrap: wrap;
+}
+
+.fileinfo.show {
+	display: flex;
+}
+
+.fileinfo b {
+	color: var(--txt);
+	font-weight: 500;
+}
+
+.fileinfo .ok-tag {
+	color: var(--ok);
+}
+
+/* ===== 兼容转换区 ===== */
+.compat-tip {
+	font-size: 12.5px;
+	color: var(--txt-dim);
+	line-height: 1.8;
+	margin-bottom: 14px;
+}
+
+.compat-tip code {
+	color: var(--gold);
+	font-family: "Consolas", "Courier New", monospace;
+	background: var(--bg0);
+	padding: 1px 6px;
+	border-radius: 4px;
+}
+
+.compat-step {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 10px 2px;
+	border-bottom: 1px dashed rgba(38, 52, 74, .6);
+	font-size: 13.5px;
+}
+
+.compat-step:last-of-type {
+	border-bottom: none;
+}
+
+.compat-step .step-no {
+	color: var(--gold);
+	font-weight: 600;
+}
+
+.compat-step .info {
+	color: var(--txt-faint);
+	font-size: 12px;
+}
+
+.compat-step .val {
+	color: var(--txt);
+	font-weight: 500;
+}
+
+/* ===== 操作区 ===== */
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 20px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	font-family: inherit;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: transform .12s, box-shadow .2s, background .2s;
+}
+
+.btn:disabled {
+	opacity: .45;
+	cursor: not-allowed;
+}
+
+.btn:not(:disabled):active {
+	transform: translateY(1px);
+}
+
+.btn-primary {
+	background: linear-gradient(180deg, var(--teal), #2fa78a);
+	color: #06241c;
+	box-shadow: 0 4px 18px rgba(67, 198, 166, .25);
+}
+
+.btn-primary:hover:not(:disabled) {
+	box-shadow: 0 6px 24px rgba(67, 198, 166, .4);
+}
+
+.btn-ghost {
+	background: transparent;
+	color: var(--txt-dim);
+	border-color: var(--line-strong);
+}
+
+.btn-ghost:hover:not(:disabled) {
+	color: var(--txt);
+	border-color: var(--teal);
+}
+
+.btn-sm {
+	padding: 7px 14px;
+	font-size: 13px;
+}
+
+.check {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	color: var(--txt-dim);
+	cursor: pointer;
+}
+
+.check input {
+	accent-color: var(--teal);
+}
+
+.note {
+	margin-top: 12px;
+	font-size: 12.5px;
+	color: var(--txt-faint);
+	line-height: 1.9;
+}
+
+.note b {
+	color: var(--warn);
+	font-weight: 500;
+}
+
+#status {
+	display: none;
+	margin-top: 12px;
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+#status.show {
+	display: block;
+}
+
+#status.ok {
+	background: rgba(103, 219, 163, .08);
+	border: 1px solid rgba(103, 219, 163, .3);
+	color: var(--ok);
+}
+
+#status.err {
+	background: rgba(224, 122, 106, .08);
+	border: 1px solid rgba(224, 122, 106, .3);
+	color: var(--err);
+}
+
+footer {
+	margin-top: 26px;
+	text-align: center;
+	font-size: 12px;
+	color: var(--txt-faint);
+	line-height: 1.8;
+}
+
+/* ===== 首页说明遮罩 ===== */
+.intro-mask {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	background: rgba(8, 12, 20, .92);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	overflow-y: auto;
+}
+
+.intro-mask.hide {
+	display: none;
+}
+
+.intro-box {
+	background: var(--bg1);
+	border: 1px solid var(--line-strong);
+	border-radius: 14px;
+	max-width: 720px;
+	width: 100%;
+	padding: 20px 24px 18px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+}
+
+.intro-box h2 {
+	margin: 0 0 16px;
+	font-size: 20px;
+	color: var(--teal);
+	font-family: "Cinzel", serif;
+	letter-spacing: .05em;
+}
+
+.intro-body h3 {
+	margin: 18px 0 8px;
+	font-size: 14.5px;
+	color: var(--gold);
+	border-left: 3px solid var(--teal);
+	padding-left: 10px;
+}
+
+.intro-body p {
+	margin: 6px 0;
+	font-size: 13.5px;
+	line-height: 1.7;
+	color: var(--txt);
+}
+
+.intro-body code {
+	font-family: "Consolas", monospace;
+	font-size: 12.5px;
+	background: var(--bg0);
+	padding: 1px 6px;
+	border-radius: 4px;
+	color: var(--teal);
+}
+
+.intro-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 8px 0;
+	font-size: 12.5px;
+}
+
+.intro-table th,
+.intro-table td {
+	border: 1px solid var(--line);
+	padding: 5px 8px;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.intro-table th {
+	background: rgba(67, 198, 166, .1);
+	color: var(--teal);
+	font-weight: 600;
+}
+
+.intro-table td {
+	color: var(--txt);
+}
+
+.intro-table td:last-child {
+	white-space: normal;
+}
+
+.intro-ok {
+	display: block;
+	margin: 20px auto 0;
+	padding: 10px 48px;
+	font-size: 15px;
+	font-weight: 600;
+	width: auto;
+}
+}

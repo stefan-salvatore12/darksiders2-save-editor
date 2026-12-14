@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>暗黑血统2 存档修改器 · Darksiders II Save Editor</title>
+		<link rel="stylesheet" href="css/base.css">
+		<link rel="stylesheet" href="css/layout.css">
+		<link rel="stylesheet" href="css/components.css">
+		<link rel="stylesheet" href="css/responsive.css">
+	</head>
+	<body>
+
+		<!-- ===== 首页使用说明遮罩 ===== -->
+		<div id="introMask" class="intro-mask">
+			<div class="intro-box">
+				<h2>暗黑血统2 存档修改器 · 使用说明</h2>
+				<div class="intro-body">
+					<h3>快速上手（3步）</h3>
+					<p><b>1. 载入存档</b>：把 .dsav 文件拖进页面，或点击选择文件，看到「解析成功」即完成。</p>
+					<p><b>2. 修改数值</b>：在右侧数值框直接输入，超过上限会自动弹框提示并修正。</p>
+					<p><b>3. 保存覆盖</b>：点「保存修改后的存档」，把下载的文件覆盖到<br><code>文档\My Games\Darksiders2\&lt;SteamID&gt;\</code>
+						对应槽位，启动游戏即可。</p>
+
+					<h3>各项上限与说明</h3>
+					<table class="intro-table">
+						<tr>
+							<th>项目</th>
+							<th>上限</th>
+							<th>说明</th>
+						</tr>
+						<tr>
+							<td>等级</td>
+							<td>30</td>
+							<td>超过易崩档</td>
+						</tr>
+						<tr>
+							<td>难度</td>
+							<td>1-4</td>
+							<td>1=简单 2=普通 3=启示录 4=梦魇；各版本翻译不同显示不同，梦魇为一命模式</td>
+						</tr>
+						<tr>
+							<td>周目数</td>
+							<td>0-1</td>
+							<td>0=一周目，1=二周目</td>
+						</tr>
+						<tr>
+							<td>亡灵残页</td>
+							<td>40</td>
+							<td>背包残页总数，需背包先持有至少1页</td>
+						</tr>
+						<tr>
+							<td>金币</td>
+							<td>20000000</td>
+							<td>通用货币</td>
+						</tr>
+						<tr>
+							<td>船夫硬币</td>
+							<td>10000</td>
+							<td>恶魔商人交易</td>
+						</tr>
+						<tr>
+							<td>伊图戈斯遗物</td>
+							<td>10000</td>
+							<td>兑换经验</td>
+						</tr>
+						<tr>
+							<td>雷纳格斯遗物</td>
+							<td>10000</td>
+							<td>兑换金币</td>
+						</tr>
+						<tr>
+							<td>卡葛斯遗物</td>
+							<td>10000</td>
+							<td>兑换技能点</td>
+						</tr>
+						<tr>
+							<td>附魔石（蓝/红/金）</td>
+							<td>10000</td>
+							<td>建议改3000，用完再添加</td>
+						</tr>
+						<tr>
+							<td>血瓶 / 蓝瓶</td>
+							<td>100</td>
+							<td>背包携带数量，背包未持有则显示未定位</td>
+						</tr>
+					</table>
+
+					<h3>存档兼容转换</h3>
+					<p>别人的存档在自己机器读不出来时：先载入「我的存档」提取标识，再载入「别人的存档」，点「把别人的存档改成我的并下载」即可。</p>
+
+					<h3>安全提醒</h3>
+					<p>所有修改仅在本地浏览器完成，不会上传。建议保持「保存时生成备份」勾选，改坏了用 .bak 恢复。</p>
+				</div>
+				<button class="btn btn-primary intro-ok" id="btnIntroOk">确定</button>
+			</div>
+		</div>
+
+		<div class="wrap">
+
+			<!-- ===== 顶部品牌 ===== -->
+			<header>
+				<img class="sigil" src="assets/sigil.svg" alt="" aria-hidden="true">
+				<div class="brand">
+					<h1>暗黑血统<span>2</span> 存档修改器</h1>
+					<p>Darksiders II · Save Editor —— <b>死亡骑士</b>的存档工坊，全部修改均在你本地浏览器完成</p>
+				</div>
+			</header>
+
+
+			<!-- ===== 加载区 ===== -->
+			<section class="panel">
+				<h2>
+					<img class="seal" src="assets/icon-load.svg" alt="" aria-hidden="true">
+					载入存档
+				</h2>
+				<div class="dropzone" id="dropzone">
+					<img class="dz-ico" src="assets/icon-upload.svg" alt="" aria-hidden="true">
+					<p>拖入存档文件到此处，或<b>点击选择文件</b></p>
+					<p class="dz-hint">支持 .dsav 存档（暗黑血统2 死亡终极版），文件仅在本机处理，不会上传</p>
+					<input type="file" id="fileInput" accept=".dsav" hidden>
+				</div>
+				<div class="fileinfo" id="fileinfo">
+					<span>文件：<b id="fiName">-</b></span>
+					<span>大小：<b id="fiSize">-</b></span>
+					<span>状态：<b class="ok-tag" id="fiStatus">-</b></span>
+				</div>
+				<div id="status"></div>
+			</section>
+
+			<!-- ===== 编辑表格 ===== -->
+			<section class="editing" id="editing">
+				<table class="edit-table">
+					<thead>
+						<tr>
+							<th class="col-name">项目</th>
+							<th class="col-hint">说明</th>
+							<th class="col-val">数值</th>
+						</tr>
+					</thead>
+					<tbody id="editBody"></tbody>
+				</table>
+
+				<div class="panel" style="margin-top:18px">
+					<h2>
+						<img class="seal" src="assets/icon-save.svg" alt="" aria-hidden="true">
+						写入与保存
+					</h2>
+					<div class="actions">
+						<button class="btn btn-primary" id="btnSave">保存修改后的存档</button>
+						<button class="btn btn-ghost" id="btnReset">恢复为原值</button>
+						<label class="check"><input type="checkbox" id="chkBackup" checked>保存时同时生成备份文件（.bak）</label>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== 存档兼容转换 ===== -->
+			<section class="panel">
+				<h2>
+					<img class="seal" src="assets/icon-compat.svg" alt="" aria-hidden="true">
+					存档兼容转换 <small>把别人的存档改成自己的</small>
+				</h2>
+				<div class="compat-step">
+					<span class="step-no">①</span>
+					<b>载入「我的存档」</b>
+					<span class="info">本机可正常读取的存档（提取标识用）</span>
+					<button class="btn btn-ghost btn-sm" id="btnMySave">选择我的存档</button>
+					<span class="info">机器标识：</span><code class="tag-hex" id="myTag">未载入</code>
+					<input type="file" id="mySaveInput" accept=".dsav" hidden>
+				</div>
+				<div class="compat-step">
+					<span class="step-no">②</span>
+					<b>载入「别人的存档」</b>
+					<span class="info">下载/朋友给的存档，想拿来用</span>
+					<button class="btn btn-ghost btn-sm" id="btnTheirSave">选择别人的存档</button>
+					<span class="info">已载入：</span><span class="val" id="theirName">-</span>
+					<span class="info">原标识：</span><code class="tag-hex" id="theirTag">-</code>
+					<input type="file" id="theirSaveInput" accept=".dsav" hidden>
+				</div>
+				<div class="compat-step">
+					<span class="step-no">③</span>
+					<button class="btn btn-primary" id="btnConvert">把别人的存档改成我的并下载</button>
+					<span class="info">转换后的 .dsav 会下载到本地，覆盖到 文档\My Games\Darksiders2\&lt;SteamID&gt;\ 下即可</span>
+				</div>
+			</section>
+
+			<footer>
+				<div class="rule">
+					本工具在浏览器本地解析暗黑血统2 死亡终极版 .dsav 存档：货币块基于「LoadRegion 锚点」定位，遗物 / 残页 / 附魔石 / 药水基于游戏内物品字符串定位，
+					与 WinHex 手工修改的结果一致。所有数据不上传、不存储，关闭页面即清除。
+				</div>
+			</footer>
+		</div>
+
+		<!-- 依赖自下而上：状态 → 工具 → 配置 → 解析 → 写回 → 反馈 → 渲染 → 启动 -->
+		<script src="js/state.js"></script>
+		<script src="js/core/bytes.js"></script>
+		<script src="js/data/config.js"></script>
+		<script src="js/core/parser.js"></script>
+		<script src="js/core/writer.js"></script>
+		<script src="js/ui/feedback.js"></script>
+		<script src="js/ui/table.js"></script>
+		<script src="js/app.js"></script>
+	</body>
+</html>
